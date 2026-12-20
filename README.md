@@ -36,7 +36,10 @@ At the top of `main.py`:
 | `UPDATE_MS` | Time between plot updates |
 
 The gain is set with `sdr.gain` in the same file.
-
+## To add
+- Averaging across frames, so the spectrum is less noisy
+- A waterfall (spectrogram) view
+- Sweeping across several center frequencies for a wider span
 
 ## License
 MIT
