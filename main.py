@@ -4,7 +4,6 @@ from PyQt6 import QtCore,QtWidgets  # import the Qt backend before pyqtgraph
 import numpy as np
 import sys
 import pyqtgraph as pg
-import matplotlib.pyplot as plt
 from rtlsdr import RtlSdr
 
 SAMPLE_RATE = 2.4e6   # about the max the RTL-SDR can sample at reliably
@@ -23,7 +22,7 @@ sdr.read_samples(4096)         # throw away the first read while the dongle sett
 time_s = np.arange(FFT_SIZE) / SAMPLE_RATE  # time axis for the raw samples
 offsets_hz = np.fft.fftshift(np.fft.fftfreq(FFT_SIZE, 1 / SAMPLE_RATE))
 freqs_mhz = (offsets_hz + CENTER_FREQ) / 1e6  # RF frequency = center + offset
-hann_window = np.hanning(FFT_SIZE)
+window = np.blackman(FFT_SIZE)
 
 # set up the window
 app = pg.mkQApp("Live Spectrum")
@@ -69,10 +68,10 @@ def update():
     
     #RMS average
     frames=samples[0:NUM_FRAMES*FFT_SIZE].reshape(NUM_FRAMES,FFT_SIZE) # reshapes samples into 2d array 
-    spectra = np.fft.fftshift(np.fft.fft(frames * hann_window, axis=1), axes=1)# computes fft of every row 
+    spectra = np.fft.fftshift(np.fft.fft(frames * window, axis=1), axes=1)# computes fft of every row 
     power = np.abs(spectra) ** 2
     average_power = power.mean(axis =0) #2d array into 1d array of averaged power
-    averaged_power_dB = 10 * np.log10(average_power / np.sum(hann_window) ** 2 + 1e-12)
+    averaged_power_dB = 10 * np.log10(average_power / np.sum(window) ** 2 + 1e-12)
     curve_spectrum.setData(freqs_mhz, averaged_power_dB)  
 
     #waterfall

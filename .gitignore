@@ -4,3 +4,6 @@ __pycache__/
 *.exe
 *.bin
 rtl-sdr/
+# old screenshots, kept locally only
+docs/screenshot.png
+docs/screenshot1.png

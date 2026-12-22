@@ -4,11 +4,11 @@
 A live spectrum display for an RTL-SDR dongle, written in Python. It shows the raw I/Q samples coming off the dongle and, next to them, the FFT of those samples as a spectrum.
 
 I'm an EE student, and this is a first step toward an FPGA spectrum analyzer I'm building: [FPGA-spectrum-Analyzer](https://github.com/JasonWD-1/FPGA-spectrum-Analyzer). I wanted to get the SDR and the FFT working in Python first, so I have a reference when debugging. 
-![screenshot](docs/screenshot1.png)
+![screenshot](docs/screenshot2.png)
 
 ## What it shows
 - **Left plot:** one block of raw samples (I and Q) against time
-- **Right plot:** the spectrum of that block, with a Hann window, an FFT, and magnitude in dB
+- **Right plot:** the spectrum of that block, with a Blackman window, an FFT, and magnitude in dB
 
 The dongle covers about 2.4 MHz at a time. By default it's tuned to the FM broadcast band, so you should see stations as peaks.
 
