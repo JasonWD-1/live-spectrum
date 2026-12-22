@@ -41,7 +41,7 @@ curve_q = plot_raw.plot(pen=pg.mkPen(color="g", width=2), name="Q")
 # plot for the spectrum
 plot_spectrum = win.addPlot(row=0, col=1, title="Live Spectrum")
 plot_spectrum.setLabel('bottom', 'Frequency', units='MHz')
-plot_spectrum.setLabel('left', 'Magnitude', units='dB')
+plot_spectrum.setLabel('left', 'Power', units='dBFS')
 plot_spectrum.setYRange(-100, -10)
 plot_spectrum.showGrid(x=True, y=True)
 curve_spectrum = plot_spectrum.plot(pen=pg.mkPen(color="c", width=1))
@@ -49,11 +49,10 @@ curve_spectrum = plot_spectrum.plot(pen=pg.mkPen(color="c", width=1))
 # add waterfall to window 
 waterfall_db = np.full((HISTORY_ROWS, FFT_SIZE), -100.0)   # starts blank
 plot_waterfall = win.addPlot(row=1, col=1, title="Waterfall")
-waterfall_db = np.full((HISTORY_ROWS, FFT_SIZE), -100.0)   # starts blank
 waterfall_image = pg.ImageItem(axisOrder='row-major')
 plot_waterfall.addItem(waterfall_image)
 waterfall_image.setColorMap(pg.colormap.get('plasma'))
-waterfall_image.setImage(waterfall_db, levels=(-100, 0), autoLevels=False)   # <- add this
+waterfall_image.setImage(waterfall_db, levels=(-100, 0), autoLevels=False)
 waterfall_image.setRect(QtCore.QRectF(freqs_mhz[0], 0, freqs_mhz[-1] - freqs_mhz[0], HISTORY_ROWS))
 plot_waterfall.setXLink(plot_spectrum)       # same frequency axis as the spectrum
 plot_waterfall.invertY(True)                 # newest row at the top
