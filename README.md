@@ -1,14 +1,15 @@
 # live-spectrum
 
-
 A live spectrum display for an RTL-SDR dongle, written in Python. It shows the raw I/Q samples coming off the dongle and, next to them, the FFT of those samples as a spectrum.
 
 I'm an EE student, and this is a first step toward an FPGA spectrum analyzer I'm building: [FPGA-spectrum-Analyzer](https://github.com/JasonWD-1/FPGA-spectrum-Analyzer). I wanted to get the SDR and the FFT working in Python first, so I have a reference when debugging. 
+
 ![screenshot](docs/screenshot2.png)
 
 ## What it shows
-- **Left plot:** one block of raw samples (I and Q) against time
-- **Right plot:** the spectrum of that block, with a Blackman window, an FFT, and magnitude in dB
+- **Left:** one block of raw samples (I and Q) against time
+- **Top right:** the spectrum, averaged over `NUM_FRAMES` blocks of `FFT_SIZE` samples. Each block gets a Blackman window and an FFT, the power is averaged, and the result is shown in dB (0 dB is full scale)
+- **Bottom right:** a waterfall of the last `HISTORY_ROWS` averaged spectra, newest at the top
 
 The dongle covers about 2.4 MHz at a time. By default it's tuned to the FM broadcast band, so you should see stations as peaks.
 
@@ -34,8 +35,11 @@ At the top of `main.py`:
 | `CENTER_FREQ` | Where the dongle is tuned |
 | `FFT_SIZE` | Bigger gives finer frequency resolution (bin width is sample rate / FFT size) but updates slower |
 | `UPDATE_MS` | Time between plot updates |
+| `NUM_FRAMES` | How many blocks are averaged for each spectrum. More frames means a smoother noise floor but slower updates |
+| `HISTORY_ROWS` | How many past spectra the waterfall shows |
 
 The gain is set with `sdr.gain` in the same file.
+
 ## To add
 - Sweeping across several center frequencies for a wider span
 
